@@ -65,12 +65,6 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
 
                     if (introspectResponse.getResult().isValid()) {
 
-                        /*
-                         * Forward JWT xuống service phía sau Gateway.
-                         *
-                         * Điều này hữu ích nếu Auth Service/User Service
-                         * vẫn đang đọc JWT từ Authorization header.
-                         */
                         ServerHttpRequest request = exchange
                                 .getRequest()
                                 .mutate()
@@ -95,12 +89,6 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
                 );
     }
 
-    /**
-     * Lấy JWT.
-     *
-     * Ưu tiên Authorization header.
-     * Nếu không có thì lấy accessToken từ HttpOnly Cookie.
-     */
     private String getToken(ServerHttpRequest request) {
 
         // 1. Authorization header

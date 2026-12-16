@@ -14,6 +14,7 @@ import AITutor from "../pages/AITutor/AITutor";
 import Profile from "../pages/Profile/Profile";
 import ProfileSetup from "../pages/ProfileSetup/ProfileSetup";
 import OtherProfile from "../pages/OtherProfile/OtherProfile";
+import ChangePassword from "../pages/ChangePassword/ChangePassword";
 
 import Courses from "../pages/Courses/Course";
 import CourseDetail from "../pages/CourseDetail/CourseDetail";
@@ -31,6 +32,7 @@ import CourseManagementPage from "../pages/admin/CourseManagement/CourseManageme
 import LessonManagementPage from "../pages/admin/LessonManagement/LessonManagementPage";
 import CourseStatisticsPage from "../pages/admin/CourseStatistics/CourseStatisticsPage";
 import ExerciseManagementPage from "../pages/admin/ExerciseManagementPage/ExerciseManagementPage";
+import AdminChangePasswordPage from "../pages/admin/ChangePassword/AdminChangePasswordPage";
 // Route chỉ dành cho người chưa đăng nhập (Login / Register)
 function PublicOnlyRoute() {
     const { user } = useAuth();
@@ -80,6 +82,7 @@ function AppRoutes() {
                     <Route path="/admin/courses" element={<CourseManagementPage />} />
                     <Route path="/admin/lessons" element={<LessonManagementPage />} />
                     <Route path="/admin/exercises" element={<ExerciseManagementPage />} />
+                    <Route path="/admin/change-password" element={<AdminChangePasswordPage />} />
                 </Route>
             </Route>
 
@@ -100,6 +103,7 @@ function AppRoutes() {
                     <Route path="/courses" element={<Courses />} />
                     <Route path="/courses/:id" element={<CourseDetail />} />
                     <Route path="/profile" element={<Profile />} />
+                    <Route path="/change-password" element={<ChangePassword />} />
                     <Route path="/ai-tutor" element={<AITutor />} />
                     <Route path="/profile/setup" element={<ProfileSetup />} />
                     <Route path="/profile/:userId" element={<OtherProfile />} />

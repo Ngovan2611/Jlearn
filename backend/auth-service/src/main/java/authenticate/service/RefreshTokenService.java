@@ -62,6 +62,23 @@ public class RefreshTokenService {
         );
     }
 
+    /**
+     * Thu hồi toàn bộ refresh token đang hoạt động của một tài khoản (dùng khi đổi mật khẩu).
+     */
+    public void revokeAllByAccountId(String accountId) {
+        List<RefreshToken> tokens =
+                refreshTokenRepository.findAllByAccountIdAndRevokedFalse(accountId);
+
+        if (tokens.isEmpty()) {
+            return;
+        }
+
+        tokens.forEach(token -> token.setRevoked(true));
+        refreshTokenRepository.saveAll(tokens);
+
+        log.info("Revoked {} active refresh token(s) for account: {}", tokens.size(), accountId);
+    }
+
     public String extractRefreshToken(
             HttpServletRequest request
     ) {

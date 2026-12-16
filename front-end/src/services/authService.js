@@ -18,6 +18,10 @@ const authService = {
         return apiClient.post("/auth/refresh");
     },
 
+    changePassword(data) {
+        return apiClient.put("/auth/change-password", data);
+    },
+
 };
 
 export default authService;

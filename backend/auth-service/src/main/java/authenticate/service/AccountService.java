@@ -79,6 +79,20 @@ public class AccountService {
                 .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS));
     }
 
+    public Account getAccountById(String accountId) {
+        return accountRepository.findById(accountId)
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTED));
+    }
+
+    /**
+     * Cập nhật mật khẩu đã mã hóa và thời gian chỉnh sửa cho tài khoản.
+     */
+    public Account updatePassword(Account account, String encodedPassword) {
+        account.setPassword(encodedPassword);
+        account.setUpdatedAt(LocalDateTime.now());
+        return accountRepository.save(account);
+    }
+
     public AccountResponse myInF() {
         SecurityContext securityContext = SecurityContextHolder.getContext();
 
