@@ -307,6 +307,42 @@
    EDIT BUTTON
    ========================================================= */
 
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.profile-password-button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 0 18px;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.profile-password-button:hover {
+    transform: translateY(-3px);
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
 .profile-edit-button {
     min-height: 48px;
 
@@ -984,7 +1020,14 @@
         flex: 1 1 calc(100% - 140px);
     }
 
+    .profile-header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .profile-password-button,
     .profile-edit-button {
+        flex: 1 1 180px;
         width: 100%;
     }
 

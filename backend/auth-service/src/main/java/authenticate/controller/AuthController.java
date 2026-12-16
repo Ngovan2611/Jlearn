@@ -2,6 +2,7 @@ package authenticate.controller;
 
 
 import authenticate.dto.request.AuthRequest;
+import authenticate.dto.request.ChangePasswordRequest;
 import authenticate.dto.request.IntrospectRequest;
 import authenticate.dto.request.LogoutRequest;
 import authenticate.dto.request.RefreshRequest;
@@ -21,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -116,6 +118,26 @@ public class AuthController {
                 .result(authResponse)
                 .build();
     }
+
+    /**
+     * Đổi mật khẩu cho người dùng đang đăng nhập và cập nhật lại cookie phiên làm việc.
+     */
+    @PutMapping("/change-password")
+    public ApiResponse<Void> changePassword(
+            @RequestBody ChangePasswordRequest request,
+            HttpServletResponse response
+    ) {
+        AuthResponse authResponse = authService.changePassword(request);
+
+        setAccessTokenCookie(response, authResponse.getAccessToken());
+        setRefreshTokenCookie(response, authResponse.getRefreshToken());
+
+        return ApiResponse.<Void>builder()
+                .code(200)
+                .message("Đổi mật khẩu thành công!")
+                .build();
+    }
+
     private void setAccessTokenCookie(
             HttpServletResponse response,
             String token

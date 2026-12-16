@@ -1,9 +1,11 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faUser,
   faPen,
+  faLock,
   faFloppyDisk,
   faXmark,
   faSpinner,
@@ -71,6 +73,7 @@ const getFormData = (data) => ({
 });
 
 function Profile() {
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const [profile, setProfile] = useState(null);
@@ -369,14 +372,25 @@ useEffect(() => {
             </div>
 
             {!editing && (
-              <button
-                type="button"
-                className="profile-edit-button"
-                onClick={handleEdit}
-              >
-                <FontAwesomeIcon icon={faPen} />
-                <span>Chỉnh sửa</span>
-              </button>
+              <div className="profile-header-actions">
+                <button
+                  type="button"
+                  className="profile-password-button"
+                  onClick={() => navigate("/change-password")}
+                >
+                  <FontAwesomeIcon icon={faLock} />
+                  <span>Đổi mật khẩu</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="profile-edit-button"
+                  onClick={handleEdit}
+                >
+                  <FontAwesomeIcon icon={faPen} />
+                  <span>Chỉnh sửa</span>
+                </button>
+              </div>
             )}
           </div>
 

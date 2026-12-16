@@ -32,6 +32,14 @@ export default function AdminHeader({
 
                 <button
                     type="button"
+                    className="admin-header__action-btn"
+                    onClick={() => navigate("/admin/change-password")}
+                >
+                    Đổi mật khẩu
+                </button>
+
+                <button
+                    type="button"
                     className="admin-header__logout"
                     onClick={() => {
                         if (onLogout) {

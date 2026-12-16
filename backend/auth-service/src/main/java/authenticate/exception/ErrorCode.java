@@ -20,7 +20,12 @@ public enum ErrorCode {
     INVALID_CREDENTIALS(1000, "Tài khoản hoặc mật khẩu không chính xác", HttpStatus.UNAUTHORIZED),
     DISCONNECTED(9999, "Không thể kết nối tới cơ sở dữ liệu"
             , HttpStatus.INTERNAL_SERVER_ERROR),
-    LOCKED(8888, "Tài khoản của bạn đã bị khóa", HttpStatus.FORBIDDEN);
+    LOCKED(8888, "Tài khoản của bạn đã bị khóa", HttpStatus.FORBIDDEN),
+    EMPTY_OLD_PASSWORD(1004, "Vui lòng nhập mật khẩu hiện tại.", HttpStatus.BAD_REQUEST),
+    INVALID_NEW_PASSWORD(1005, "Mật khẩu mới phải có ít nhất 6 ký tự.", HttpStatus.BAD_REQUEST),
+    PASSWORD_CONFIRMATION_MISMATCH(1006, "Mật khẩu xác nhận không khớp.", HttpStatus.BAD_REQUEST),
+    INVALID_OLD_PASSWORD(1007, "Mật khẩu hiện tại không chính xác.", HttpStatus.BAD_REQUEST),
+    PASSWORD_UNCHANGED(1008, "Mật khẩu mới không được trùng với mật khẩu hiện tại.", HttpStatus.BAD_REQUEST);
 
 
 

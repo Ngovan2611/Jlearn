@@ -24,6 +24,7 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/accounts").hasRole(Role.ADMIN.name())
+                        .requestMatchers("/auth/change-password").authenticated()
                         .anyRequest().permitAll()
 
                 );

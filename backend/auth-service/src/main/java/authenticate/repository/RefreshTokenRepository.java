@@ -16,5 +16,7 @@ public interface RefreshTokenRepository
 
     List<RefreshToken> findAllBySessionId(String sessionId);
 
+    List<RefreshToken> findAllByAccountIdAndRevokedFalse(String accountId);
+
     void deleteByExpiryDateBefore(Date date);
 }
